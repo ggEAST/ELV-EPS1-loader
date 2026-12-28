@@ -1,0 +1,41 @@
+Revision file for EPS1loader, Intel-Hex to binary converter and EPS1 uploader
+           (future plans: loading two EPS1 simultaneously for 16bit CPUs;
+            esp. on Amiga and ATARI ST;
+
+            Baud rates >57600 would be nice requiring 80C52 firmware changes,
+            possibly shorter cables also and different RS232 transceivers for 115200 Baud;
+            on hardware redesigns, one would probably use 5V USB chips, i.e. FT232RL;
+ 
+            check endpoint size of USB RS232 chips and try to speed up
+            EPS1 communication by limiting data packets to 64 bytes including
+            all DLEs and SOH, CMD, ADDR16,... CRC16, EOT ???)
+
+ Inputs:   Names of the serial interface & the IHX file
+           e.g. "EPS1loader COM1: rom.hex"
+
+
+ Outputs:  Binary data on serial interface
+           Progress of serial transfer on console
+ 
+ Targets:  Win32 Release Console (VS2008 Express)
+           Win32 Debug
+
+/////////////////////////////////////////////////////////////////////
+V1.0b
+28.12.26 GG and Google Gemini
+       Translation into English
+       Removed 2nd key-press event in "wait for key" prg termination
+       Minor changes concerning skipping download for wrong IHX files
+       revision.txt: translated and pos of cmd line params corrected (swapped)
+V1.0a
+09.07.22 GG
+
+V1.0
+13.08.13 GG
+       Created EPS1loader from PC1715loader
+
+31.12.12 GG
+       Sending console inputs 0..9 to PC1715  (after download completed)
+
+       Loading binary/Prg via boot-loader into PC1715
+
